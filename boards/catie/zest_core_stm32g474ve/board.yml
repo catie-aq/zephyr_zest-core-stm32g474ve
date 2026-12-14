@@ -4,3 +4,10 @@ board:
   vendor: catie
   socs:
     - name: stm32g474xx
+  revision:
+    format: "major.minor.patch"
+    default: "2.0.0"
+    exact: true
+    revisions:
+      - name: "1.0.0"
+      - name: "2.0.0"

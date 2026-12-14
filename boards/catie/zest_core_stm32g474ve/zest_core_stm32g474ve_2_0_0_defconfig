@@ -1,0 +1,5 @@
+# Copyright (c) 2026 CATIE
+# SPDX-License-Identifier: Apache-2.0
+
+# VREF calibration need to be disable, because it will overwrite dts ADC "vref-mv" parameter.
+CONFIG_ADC_STM32_VREFINT_CALIBRATE=n

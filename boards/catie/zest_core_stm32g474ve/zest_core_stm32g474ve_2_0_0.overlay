@@ -1,0 +1,137 @@
+/*
+ * Copyright (c) 2026 CATIE
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include "sixtron_connector_2_0_0.dtsi"
+
+/*
+ * Peripherals pins configuration, specific for this board,
+ * for all nodes already defined and configured in the common dts.
+ */
+
+&led_0 {
+	gpios = <&gpiof 2 GPIO_ACTIVE_HIGH>;
+};
+
+&user_button {
+	gpios = <&gpiob 8 GPIO_ACTIVE_HIGH>;
+};
+
+&spi1 {
+	pinctrl-0 = <&spi1_sck_pa5 &spi1_miso_pa6 &spi1_mosi_pa7>;
+	pinctrl-names = "default";
+	cs-gpios = <&sixtron_connector SPI_SS GPIO_ACTIVE_LOW>;
+};
+
+/*
+ * Full configuration of specific peripherals (pwm/adc) that only exist with this board.
+ *
+ * Note:
+ *    - The v2.0.0 version of the board use an external VREF (3.0V), mounted by default. For better
+ *      ADC measurements, "CONFIG_ADC_STM32_VREFINT_CALIBRATE" need to be disabled by default!
+ */
+
+&fdcan1 {
+	pinctrl-0 = <&fdcan1_tx_pd1 &fdcan1_rx_pd0>;
+	pinctrl-names = "default";
+	clocks = <&rcc STM32_CLOCK(APB1, 25)>,
+			 <&rcc STM32_SRC_HSE FDCAN_SEL(0)>;
+	bitrate = <125000>;
+	bitrate-data = <1000000>;
+	status = "okay";
+};
+
+&i2c2 {
+	pinctrl-0 = <&i2c2_scl_pc4 &i2c2_sda_pa8>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&timers3 {
+	status = "okay";
+	st,prescaler = <2>;
+
+	pwm3: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim3_ch3_pc8 &tim3_ch4_pc9 &tim3_ch1_pc6 &tim3_ch2_pc7>;
+		pinctrl-names = "default";
+	};
+};
+
+&adc12_common {
+	vref-mv = <3000>;
+};
+
+&adc345_common {
+	vref-mv = <3000>;
+};
+
+&adc1 {
+	pinctrl-0 = <&adc1_in1_pa0>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@1 {
+		reg = <1>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,resolution = <12>;
+	};
+};
+
+&adc2 {
+	pinctrl-0 = <&adc2_in2_pa1>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@2 {
+		reg = <2>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,resolution = <12>;
+	};
+};
+
+&adc3 {
+	pinctrl-0 = <&adc3_in1_pb1>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@1 {
+		reg = <1>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,resolution = <12>;
+	};
+};
+
+&adc4 {
+	pinctrl-0 = <&adc4_in6_pe8>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	// Be aware that IN6 is a STM32G4 "slow input" (2Msps max, instead of 4Msps for the others).
+	channel@6 {
+		reg = <6>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,resolution = <12>;
+	};
+};
